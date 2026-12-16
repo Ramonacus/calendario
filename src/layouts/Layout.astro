@@ -10,7 +10,7 @@ interface Props {
 const { lang, page, title } = Astro.props;
 const t = T[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
-const keys: PageKey[] = ['home', 'year', 'converter', 'rules', 'ramon'];
+const keys: PageKey[] = ['home', 'year', 'converter', 'rules'];
 const pageTitle = title ? `${title} · ${t.siteName}` : t.siteName;
 ---
 
