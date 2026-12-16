@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../core/names';
+import { T } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<h1>{t.ramonTitle}</h1>
+<p class="muted"><em>{t.ramonSub}</em></p>
+{t.ramonBody.map((p) => <p>{p}</p>)}

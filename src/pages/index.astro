@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Home from '../components/Home.astro';
+import { T } from '../i18n/strings';
+---
+
+<Layout lang="es" page="home" title={T.es.nav.home}>
+  <Home lang="es" />
+</Layout>

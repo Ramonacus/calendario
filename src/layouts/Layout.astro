@@ -1,0 +1,85 @@
+---
+import type { Lang } from '../core/names';
+import { T, pageHref, type PageKey } from '../i18n/strings';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title?: string;
+}
+const { lang, page, title } = Astro.props;
+const t = T[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const keys: PageKey[] = ['home', 'year', 'converter', 'rules', 'ramon'];
+const pageTitle = title ? `${title} · ${t.siteName}` : t.siteName;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={t.tagline} />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body class={`page-${page}`}>
+    <header>
+      <a class="brand" href={pageHref(lang, 'home')}>{t.siteName}</a>
+      <nav>
+        {keys.map((k) => <a href={pageHref(lang, k)} aria-current={k === page ? 'page' : undefined}>{t.nav[k]}</a>)}
+        <a class="lang" href={pageHref(other, page)} hreflang={other} lang={other}>{t.switchTo}</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer><p>{t.tagline}</p></footer>
+  </body>
+</html>
+
+<script>
+  import './../client/accent';
+</script>
+
+<style is:global>
+  :root {
+    --bg: #faf7f0;
+    --fg: #1d1a16;
+    --muted: #6b645a;
+    --line: #d9d2c3;
+    --hue: 10;
+    --accent: hsl(var(--hue) 55% 36%);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17140f; --fg: #efe9dc; --muted: #a39b8b; --line: #3a342b; --accent: hsl(var(--hue) 65% 68%); }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 1.05rem/1.6 Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  }
+  header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: baseline; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
+  .brand { font-size: 1.3rem; font-weight: bold; color: var(--fg); text-decoration: none; letter-spacing: .02em; }
+  nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a[aria-current] { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  nav a:hover { color: var(--fg); }
+  nav .lang { font-style: italic; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem; }
+  footer { max-width: 60rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  footer p { margin: .2rem 0; }
+  h1, h2 { font-weight: normal; letter-spacing: .01em; }
+  h1 { font-size: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+  section { margin: 2.5rem 0; }
+  label { display: inline-flex; flex-direction: column; gap: .2rem; font-size: .85rem; color: var(--muted); margin-right: .8rem; }
+  input, select, button { font: inherit; padding: .35rem .5rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 3px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .result { margin-top: 1rem; font-size: 1.2rem; min-height: 1.6rem; }
+  .big { font-size: 2.2rem; margin: .2rem 0; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .leap-badge { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; padding: 0 .3rem; margin-left: .4rem; vertical-align: middle; }
+
+  /* Pop flair, Ramon page only */
+  .page-ramon h1 { background: linear-gradient(90deg, #ff4fa3, #7a5cff, #20d3ff); -webkit-background-clip: text; background-clip: text; color: transparent; border-bottom: 3px solid #ff4fa3; }
+</style>

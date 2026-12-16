@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../core/names';
+import { T } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<h1>{t.rulesTitle}</h1>
+<ol>
+  {t.rules.map(([title, body]) => <li><strong>{title}.</strong> {body}</li>)}
+</ol>
+<p class="muted">{t.arithmetic}</p>

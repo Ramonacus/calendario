@@ -1,0 +1,48 @@
+---
+import type { Lang } from '../core/names';
+import { T } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<div data-year-view data-lang={lang}>
+  <h1>{t.yearTitle} <span id="year-leap" class="leap-badge" hidden>{t.leapYear}</span></h1>
+  <div class="toolbar">
+    <button id="year-prev" type="button">{t.prev}</button>
+    <strong class="year-label">
+      {t.year}
+      <button id="year-number" type="button" class="year-number" aria-label={t.editYear}></button>
+      <input id="year-input" class="year-input" type="text" inputmode="numeric" maxlength="5" pattern="-?[0-9]+" autocomplete="off" aria-label={t.year} hidden />
+      <span id="year-suffix"></span>
+    </strong>
+    <button id="year-next" type="button">{t.next}</button>
+    <button id="year-today" type="button">{t.jumpToday}</button>
+  </div>
+  <div id="year-body" class="year-body"></div>
+</div>
+
+<script>
+  import '../client/year';
+</script>
+
+<style is:global>
+  .toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1rem 0 1.5rem; }
+  .year-number { font: inherit; font-weight: bold; color: inherit; background: none; border: 0; border-radius: 0; padding: 0 .1rem; }
+  .year-number:hover { color: var(--accent); }
+  .year-input { font: inherit; font-weight: bold; width: 5.5ch; box-sizing: content-box; padding: 0 .2rem; text-align: center; }
+  .year-input[aria-invalid='true'] { border-color: #c0392b; outline-color: #c0392b; }
+  .year-body { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* Every block is the same grid, so a festival table is exactly one month wide. */
+  .year-block { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem; align-items: start; }
+
+  .cal { --accent: hsl(var(--hue) 55% 36%); width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; border-top: 3px solid var(--accent); text-align: center; }
+  @media (prefers-color-scheme: dark) { .cal { --accent: hsl(var(--hue) 65% 68%); } }
+  .cal caption { caption-side: top; text-align: left; padding: .5rem 0 .4rem; color: var(--accent); font-size: 1.2rem; }
+  .cal th { font-size: .7rem; font-weight: normal; color: var(--muted); text-transform: uppercase; padding-bottom: .2rem; }
+  .cal td { border: 1px solid var(--line); border-radius: 3px; padding: .25rem 0; font-size: .9rem; }
+  .cal td.today { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: bold; }
+  .cal.festival td { padding: .55rem 0; }
+</style>

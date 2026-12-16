@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../core/names';
+import { T, pageHref } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<div data-home data-lang={lang}>
+  <h1>{t.siteName}</h1>
+  <p class="muted">{t.tagline}</p>
+  <section>
+    <h2>{t.todayTitle}</h2>
+    <p class="big" id="today-ramonian">…</p>
+  </section>
+  <section class="why">
+    <h2>{t.whyTitle}</h2>
+    {t.why.map((p) => <p>{p}</p>)}
+  </section>
+  <p class="learn"><a href={pageHref(lang, 'rules')}>{t.learnRules}</a></p>
+</div>
+
+<script>
+  import '../client/home';
+</script>
+
+<style>
+  .why p { max-width: 42rem; }
+  .why p:last-child { font-style: italic; color: var(--accent); }
+  .learn { margin-top: 2rem; font-size: 1.15rem; }
+  .learn a { color: var(--accent); }
+</style>

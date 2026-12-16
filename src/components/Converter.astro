@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../core/names';
+import { MONTH_NAMES, FESTIVAL_NAMES } from '../core/names';
+import { T } from '../i18n/strings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+---
+
+<div data-converter data-lang={lang}>
+  <h1>{t.converterTitle}</h1>
+
+  <div class="toggle" role="group" aria-label={t.converterTitle}>
+    <button type="button" id="mode-g" aria-pressed="true">{t.toRamonian}</button>
+    <button type="button" id="mode-r" aria-pressed="false">{t.toGregorian}</button>
+  </div>
+
+  <section class="panel" id="panel-g">
+    <label>{t.gregorianDate}<input type="date" id="g-input" /></label>
+    <p class="result" id="g-result" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="panel-r" hidden>
+    <div class="fields">
+      <label>{t.year}<input type="number" id="r-year" step="1" style="width:6rem" /></label>
+      <label>{t.month}
+        <select id="r-kind">
+          {MONTH_NAMES[lang].map((name, i) => <option value={`m${i + 1}`}>{name}</option>)}
+          <option value="summerfest">{FESTIVAL_NAMES[lang].summerfest}</option>
+          <option value="winterfest">{FESTIVAL_NAMES[lang].winterfest}</option>
+        </select>
+      </label>
+      <label>{t.day}<input type="number" id="r-day" min="1" max="30" step="1" style="width:4.5rem" /></label>
+    </div>
+    <p class="result" id="r-result" aria-live="polite"></p>
+  </section>
+</div>
+
+<script>
+  import '../client/converter';
+</script>
+
+<style>
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 1rem 0 1.5rem; }
+  .toggle button { border: 0; border-radius: 0; padding: .5rem 1.2rem; background: transparent; color: var(--muted); }
+  .toggle button[aria-pressed='true'] { background: var(--accent); color: var(--bg); }
+  .toggle button:hover { border-color: transparent; color: var(--fg); }
+  .toggle button[aria-pressed='true']:hover { color: var(--bg); }
+  .panel { border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; margin: 0; }
+  .panel[hidden] { display: none; }
+  .fields { display: flex; flex-wrap: wrap; gap: .5rem 0; }
+  .panel .result { margin: 1.5rem 0 0; font-size: 1.6rem; color: var(--accent); min-height: 2.4rem; }
+</style>
